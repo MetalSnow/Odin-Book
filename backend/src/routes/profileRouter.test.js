@@ -41,4 +41,32 @@ describe('profileRouter', () => {
       expect(response.body.message).toBe('User Not Found');
     });
   });
+
+  describe('PATCH /profile', () => {
+    const data = {
+      gender: 'MALE',
+      bio: 'Hello, im new here :D',
+      coverPic: 'coverUrl',
+      profilePic: 'profileUrl',
+    };
+
+    test('returns the updated profile data', async () => {
+      const response = await agent.patch('/profile').send(data);
+
+      expect(response.status).toBe(200);
+      expect(response.body.success).toBe(true);
+      expect(response.body.data).toMatchObject(data);
+    });
+
+    test('updates only the given data', async () => {
+      const bio = 'Hi, you can call me Jhon';
+
+      const response = await agent.patch('/profile').send({ bio });
+
+      expect(response.status).toBe(200);
+      expect(response.body.success).toBe(true);
+      expect(response.body.data.bio).toBe(bio);
+      expect(response.body.data).not.toMatchObject(data);
+    });
+  });
 });

@@ -30,4 +30,26 @@ const getProfile = asyncHandler(async (req, res) => {
   });
 });
 
-module.exports = { getProfile };
+const updateProfile = asyncHandler(async (req, res) => {
+  const userId = req.user.id;
+  const profile = req.body;
+
+  const data = await prisma.profile.update({
+    where: {
+      userId,
+    },
+    data: {
+      gender: profile.gender,
+      bio: profile.bio,
+      profilePic: profile.profilePic,
+      coverPic: profile.coverPic,
+    },
+  });
+
+  res.json({
+    success: true,
+    data,
+  });
+});
+
+module.exports = { getProfile, updateProfile };

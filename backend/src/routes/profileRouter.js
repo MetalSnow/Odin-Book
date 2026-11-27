@@ -1,5 +1,8 @@
 const express = require('express');
-const { getProfile } = require('../controllers/profileController');
+const {
+  getProfile,
+  updateProfile,
+} = require('../controllers/profileController');
 const { isAuth } = require('../middlewares/authMiddleware');
 
 const profileRouter = express.Router();
@@ -7,5 +10,6 @@ const profileRouter = express.Router();
 profileRouter.use(isAuth);
 
 profileRouter.get('/profile/:username', getProfile);
+profileRouter.patch('/profile', updateProfile);
 
 module.exports = profileRouter;
