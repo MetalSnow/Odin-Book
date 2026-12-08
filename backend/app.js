@@ -5,6 +5,7 @@ const authRouter = require('./src/routes/authRouter');
 const passport = require('./src/config/passport');
 const { sessionMiddleware } = require('./src/middlewares/sessionMidlleware');
 const profileRouter = require('./src/routes/profileRouter');
+const followRouter = require('./src/routes/followRouter');
 require('dotenv').config();
 
 const app = express();
@@ -22,6 +23,7 @@ app.get('/', (req, res) => {
 app.use(authRouter);
 app.use(userRouter);
 app.use(profileRouter);
+app.use(followRouter);
 
 app.use(errorHandler);
 

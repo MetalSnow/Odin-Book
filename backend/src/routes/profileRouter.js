@@ -2,7 +2,7 @@ const express = require('express');
 const {
   getProfile,
   updateProfile,
-} = require('../controllers/profileController');
+} = require('../controllers/profile.controller');
 const { isAuth } = require('../middlewares/authMiddleware');
 
 const profileRouter = express.Router();

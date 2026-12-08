@@ -6,7 +6,7 @@ const {
   updateUserInfo,
   UpdateUserPwd,
   deleteUser,
-} = require('../controllers/userController');
+} = require('../controllers/user.controller');
 const { isAuth } = require('../middlewares/authMiddleware');
 
 const userRouter = express.Router();

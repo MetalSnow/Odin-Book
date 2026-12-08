@@ -18,6 +18,7 @@ app.use(passport.session());
 app.use(authRouter);
 app.use(userRouter);
 app.use(profileRouter);
+app.use(followRouter);
 
 app.use(errorHandler);
 
