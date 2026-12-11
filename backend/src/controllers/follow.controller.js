@@ -22,7 +22,8 @@ const getFollowing = asyncHandler(async (req, res) => {
   });
 
   res.json({
-    following,
+    success: true,
+    data: following,
   });
 });
 
@@ -46,9 +47,41 @@ const getFollowers = asyncHandler(async (req, res) => {
     },
   });
 
+  res.json({ success: true, data: followers });
+});
+
+const createFollow = asyncHandler(async (req, res) => {
+  const currentUserId = req.user.id;
+  const followingId = req.params.userId;
+
+  await prisma.follow.create({
+    data: {
+      follower: currentUserId,
+      following: followingId,
+    },
+  });
+
   res.json({
-    followers,
+    success: true,
+    message: 'The user has been followed.',
   });
 });
 
-module.exports = { getFollowing, getFollowers };
+const removeFollow = asyncHandler(async (req, res) => {
+  const currentUserId = req.user.id;
+  const followingId = req.params.userId;
+
+  await prisma.follow.delete({
+    where: {
+      follower: currentUserId,
+      following: followingId,
+    },
+  });
+
+  res.json({
+    success: true,
+    message: 'The user has been unfollowed.',
+  });
+});
+
+module.exports = { getFollowing, getFollowers, createFollow, removeFollow };
