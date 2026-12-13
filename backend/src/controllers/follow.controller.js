@@ -2,7 +2,7 @@ const asyncHandler = require('express-async-handler');
 const { prisma } = require('../lib/prisma');
 
 const getFollowing = asyncHandler(async (req, res) => {
-  const userId = req.params.userId;
+  const userId = Number(req.params.userId);
 
   const data = await prisma.follow.findMany({
     where: {
@@ -13,11 +13,16 @@ const getFollowing = asyncHandler(async (req, res) => {
     },
   });
 
+  const filteredData = data.map((obj) => obj.following);
+
   const following = await prisma.user.findMany({
     where: {
       id: {
-        in: data,
+        in: filteredData,
       },
+    },
+    omit: {
+      password: true,
     },
   });
 
@@ -28,7 +33,7 @@ const getFollowing = asyncHandler(async (req, res) => {
 });
 
 const getFollowers = asyncHandler(async (req, res) => {
-  const userId = req.params.userId;
+  const userId = Number(req.params.userId);
 
   const data = await prisma.follow.findMany({
     where: {
@@ -39,11 +44,16 @@ const getFollowers = asyncHandler(async (req, res) => {
     },
   });
 
+  const filteredData = data.map((obj) => obj.follower);
+
   const followers = await prisma.user.findMany({
     where: {
       id: {
-        in: data,
+        in: filteredData,
       },
+    },
+    omit: {
+      password: true,
     },
   });
 
@@ -52,7 +62,7 @@ const getFollowers = asyncHandler(async (req, res) => {
 
 const createFollow = asyncHandler(async (req, res) => {
   const currentUserId = req.user.id;
-  const followingId = req.params.userId;
+  const followingId = Number(req.params.userId);
 
   await prisma.follow.create({
     data: {
@@ -69,12 +79,11 @@ const createFollow = asyncHandler(async (req, res) => {
 
 const removeFollow = asyncHandler(async (req, res) => {
   const currentUserId = req.user.id;
-  const followingId = req.params.userId;
+  const followingId = Number(req.params.userId);
 
   await prisma.follow.delete({
     where: {
-      follower: currentUserId,
-      following: followingId,
+      follower_following: { follower: currentUserId, following: followingId },
     },
   });
 

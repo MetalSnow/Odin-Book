@@ -6,6 +6,7 @@ const authRouter = require('../routes/authRouter');
 const { sessionMiddleware } = require('../middlewares/sessionMidlleware');
 const passport = require('../config/passport');
 const profileRouter = require('../routes/profileRouter');
+const followRouter = require('../routes/followRouter');
 
 const app = express();
 
