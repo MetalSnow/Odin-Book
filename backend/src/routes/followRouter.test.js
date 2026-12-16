@@ -33,10 +33,16 @@ describe('followRouter', () => {
         }),
       ); //user 2 signup
     expect(res2.status).toEqual(200);
-    user2 = res.body.data;
+    user2 = res2.body.data;
 
     const res3 = await agent.post('/login').send(loginDetails()); //user1 login
     expect(res3.status).toEqual(200);
+
+    console.log(user1, user2);
+  });
+
+  beforeEach(async () => {
+    await prisma.follow.deleteMany();
   });
 
   describe('POST /follow/:userId', () => {
@@ -51,6 +57,11 @@ describe('followRouter', () => {
 
   describe('DELETE /follow/:userId', () => {
     test('returns success true with a message', async () => {
+      //post follow
+      const res = await agent.post(`/follow/${user2.id}`);
+      expect(res.status).toBe(200);
+
+      //remove follow
       const response = await agent.delete(`/follow/${user2.id}`);
 
       expect(response.status).toBe(200);
@@ -84,10 +95,6 @@ describe('followRouter', () => {
   });
   describe('GET /followers/:userId', () => {
     test('returns an empty array if user has 0 followers', async () => {
-      const res = await agent.delete(`/follow/${user2.id}`);
-      expect(res.status).toBe(200);
-      expect(res.body.success).toBe(true);
-
       const response = await agent.get(`/followers/${user1.id}`);
       expect(response.status).toBe(200);
       expect(response.body.success).toBe(true);
@@ -99,13 +106,13 @@ describe('followRouter', () => {
       expect(response.status).toBe(200);
       expect(response.body.success).toBe(true);
 
-      const res = await agent.get(`/followers/${user1.id}`);
+      const res = await agent.get(`/followers/${user2.id}`);
 
       expect(res.status).toBe(200);
       expect(res.body.success).toBe(true);
       expect(res.body.data).toHaveLength(1);
-      expect(res.body.data[0].id).toEqual(user2.id);
-      expect(res.body.data[0].username).toEqual(user2.username);
+      expect(res.body.data[0].id).toEqual(user1.id);
+      expect(res.body.data[0].username).toEqual(user1.username);
     });
   });
 });
